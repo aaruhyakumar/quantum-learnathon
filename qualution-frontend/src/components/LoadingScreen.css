@@ -1,0 +1,101 @@
+.qualution-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background-color: #ffffff;
+  opacity: 1;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.qualution-intro--exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.qualution-intro__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.qualution-intro__wordmark {
+  width: min(760px, 84vw);
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.qualution-intro__stroke {
+  fill: none;
+  stroke: url(#qualution-indigo-violet);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation-name: qualution-draw-stroke;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes qualution-draw-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.qualution-intro__tagline {
+  margin: 22px 0 0 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(0.625rem, 1.05vw, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #3730a3;
+  /* Compensate trailing letter-spacing so visual centering is exact */
+  text-indent: 0.36em;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: qualution-reveal-tagline 0.65s cubic-bezier(0.22, 1, 0.36, 1) 3.05s forwards;
+}
+
+@keyframes qualution-reveal-tagline {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qualution-intro__stroke {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .qualution-intro__tagline {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

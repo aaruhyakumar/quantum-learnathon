@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+apscheduler
+asyncpg
+qiskit
+qiskit-aer
+pennylane
+cirq
+qbraid
+numpy
+pytest
+httpx
